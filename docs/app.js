@@ -208,17 +208,20 @@
       var market = marketOfZip(zip);
       result.hidden = false;
 
+      map.closePopup();
       if (highlighted) { highlighted.setStyle({ weight: 1, fillOpacity: 0.28 }); highlighted = null; }
 
       if (market) {
         var next = nextDelivery(market);
+        var planner = PLANNER_URL + "?zone=" + market;
         result.className = "checker__result checker__result--yes";
         result.innerHTML =
           "<strong>Yes. We deliver to " + zip + ".</strong><br>" +
           "You're on the " + MARKETS[market].label + " route. Next delivery is <strong>" +
           fmt(next.delivery) + "</strong>. Order by " + fmt(next.deadline) + " at 11:59 PM." +
           '<br><a class="btn btn--primary" href="' + STORE_URL + '">Shop the store</a>' +
-          '<a class="btn btn--ghost" href="' + PLANNER_URL + '">Plan your monthly order</a>';
+          '<a class="btn btn--ghost" href="' + planner + '">Plan your monthly order</a>' +
+          '<a class="btn btn--ghost" href="' + planner + '&amp;preset=starter">Try a starter order</a>';
         var layer = zipFeature[zip];
         if (layer && map) {
           layer.setStyle({ weight: 3, fillOpacity: 0.45 });

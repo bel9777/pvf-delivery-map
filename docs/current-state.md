@@ -1,6 +1,14 @@
 # PVF Delivery Map — current state
 
-Updated: 2026-11-10
+Updated: 2026-11-20
+
+## 2026-11-20: ZIP selection follows the shopper
+
+A qualifying ZIP now links to the monthly planner with the matching route.
+The starter order link adds `preset=starter` to the same route. Looking up a
+new ZIP clears the previous popup and polygon highlight, including after an
+out-of-area result. On phones, check 14221, 14201, 14618, then 10001. The
+planner's generated delivery and cutoff should match the qualifying result.
 
 ## Status: SHIPPED — live on parkviewfamilyfarm.com
 
