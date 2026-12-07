@@ -166,6 +166,7 @@ main#delivery-map {
 }
 .swatch--rochester { background: var(--rochester); }
 .swatch--buffalo { background: var(--buffalo); }
+.swatch--brighton { background: var(--powder); }
 .badge {
   font: 700 11px var(--body);
   letter-spacing: .08em;
@@ -175,6 +176,8 @@ main#delivery-map {
   padding: 3px 7px;
 }
 .market__rule { margin: 0; font-weight: 600; }
+.market--wide { grid-column: 1 / -1; }
+.market__body { margin: 6px 0 0; }
 .market__next { margin: 8px 0 0; }
 .market__next strong { color: var(--navy); }
 

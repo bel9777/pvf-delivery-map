@@ -56,6 +56,19 @@
     return null;
   }
 
+  // Brighton Sunday pickup: order by Saturday 11:59:59 PM, pick up the next
+  // Sunday. Today counts only before the cutoff; on Sunday (or after Saturday
+  // 11:59:59 PM) the answer is the FOLLOWING Sunday.
+  function nextPickup(now) {
+    now = now || new Date();
+    for (var i = 0; i < 3; i++) {
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + ((7 - now.getDay()) % 7) + 7 * i);
+      var deadline = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1, 23, 59, 59);
+      if (deadline > now) return { pickup: d, deadline: deadline };
+    }
+    return null;
+  }
+
   function fmt(d) {
     return d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
   }
@@ -143,7 +156,7 @@
     L.marker(FARM, { icon: farmIcon }).addTo(map)
       .bindPopup("<strong>Park View Farm</strong><br>Leicester, NY, at the north entrance of Letchworth State Park. Every delivery starts here.");
     L.marker(BRIGHTON, { icon: mktIcon }).addTo(map)
-      .bindPopup("<strong>Brighton Farmers Market</strong><br>Sundays. Come say hi to Brian, Sarah, and George.");
+      .bindPopup("<strong>Brighton Farmers Market</strong><br>Sundays, year round. Order online by Saturday 11:59 PM and pick up here. No minimum, no fee.");
 
     all.addLayer(L.marker(FARM));
     map.fitBounds(all.getBounds().pad(0.06));
@@ -191,6 +204,11 @@
         el.innerHTML = "Next delivery <strong>" + fmt(next.delivery) + "</strong><br>Order by " + fmt(next.deadline) + " at 11:59 PM";
       }
     });
+    var pick = document.getElementById("next-brighton");
+    var np = nextPickup();
+    if (pick && np) {
+      pick.innerHTML = "Next pickup <strong>" + fmt(np.pickup) + "</strong><br>Order by " + fmt(np.deadline) + " at 11:59 PM";
+    }
   }
 
   /* ---------- ZIP checker ---------- */
@@ -219,6 +237,9 @@
           "<strong>Yes. We deliver to " + zip + ".</strong><br>" +
           "You're on the " + MARKETS[market].label + " route. Next delivery is <strong>" +
           fmt(next.delivery) + "</strong>. Order by " + fmt(next.deadline) + " at 11:59 PM." +
+          (market === "rochester"
+            ? "<br>Or order by Saturday at 11:59 PM and pick up any Sunday at the Brighton Farmers Market. No minimum, no fee."
+            : "") +
           '<br><a class="btn btn--primary" href="' + STORE_URL + '">Shop the store</a>' +
           '<a class="btn btn--ghost" href="' + planner + '">Plan your monthly order</a>' +
           '<a class="btn btn--ghost" href="' + planner + '&amp;preset=starter">Try a starter order</a>';
@@ -235,7 +256,8 @@
           "<strong>Not yet. No route runs to " + zip + " so far.</strong><br>" +
           "Routes grow where the orders are, and Buffalo started exactly this way. " +
           '<a href="' + SIGNUP_URL + '">Join the email list</a> and you\'ll hear first ' +
-          "when we head your way. Sundays you can find us at the Brighton Farmers Market.";
+          "when we head your way. Or order by Saturday at 11:59 PM and pick up any Sunday at the Brighton Farmers Market. " +
+          "No minimum, no fee, and you can shop the rest of the market while you're there.";
       }
     });
   }

@@ -12,6 +12,19 @@ planner's generated delivery and cutoff should match the qualifying result.
 
 ## Status: SHIPPED — live on parkviewfamilyfarm.com
 
+## brighton-pickup branch (unpushed, 2026-12-07)
+
+- Local branch `brighton-pickup`, NOT pushed, NOT merged, NOT live. Adds Brighton
+  Farmers Market Sunday pickup as a third way to buy: order online by Saturday
+  11:59 PM, pick up any Sunday, no minimum, no fee.
+- Third (full-width) card under the route cards with `nextPickup()` in `app.js`
+  (next Sunday; today counts only before Saturday 23:59:59, otherwise the following
+  Sunday). Not a map zone. Rochester yes-result gets a pickup line; Buffalo does not.
+  Not-yet result, "Not on the map?" box, Brighton pin popup reworded. Static fine
+  print now starts "Home delivery:". `app.js?v=` bumped in index.html and embed.js.
+- Companion change: another agent is adding a `brighton` zone to the order planner.
+  Ship both together, with Brian's OK. Copy stays venue-free.
+
 ## 2026-11-10: Rochester January 2027 is Sat Jan 9
 
 - `DATE_EXCEPTIONS` in `docs/app.js` gained `"rochester:2027-1": 2` (order by Thu
