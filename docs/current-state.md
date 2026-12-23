@@ -1,6 +1,16 @@
 # PVF Delivery Map — current state
 
-Updated: 2026-11-20
+Updated: 2026-12-23
+
+## 2026-12-23: Brighton pickup skips closed Sundays
+
+- `CLOSED_SUNDAYS` in `docs/app.js` lists Sundays with no market: Dec 27, 2026
+  and Mar 28, 2027. `nextPickup()` moves to the next open Sunday. Before this the
+  page showed Dec 27 while the store correctly started at Jan 3.
+- The page still computes dates by rule and does not read GrazeCart. A new market
+  closure needs a line here as well as in GrazeCart schedule 18.
+- The order planner has the same every-Sunday rule (`nextBrightonPickup`) and was
+  NOT changed here.
 
 ## 2026-11-20: ZIP selection follows the shopper
 

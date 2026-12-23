@@ -56,15 +56,23 @@
     return null;
   }
 
+  // Sundays with no Brighton market, "YYYY-M-D". Mirrors GrazeCart schedule 18;
+  // add new closures here when they are added there.
+  var CLOSED_SUNDAYS = {
+    "2026-12-27": true, // Christmas weekend
+    "2027-3-28": true   // Easter
+  };
+
   // Brighton Sunday pickup: order by Saturday 11:59:59 PM, pick up the next
-  // Sunday. Today counts only before the cutoff; on Sunday (or after Saturday
-  // 11:59:59 PM) the answer is the FOLLOWING Sunday.
+  // Sunday the market is open. Today counts only before the cutoff; on Sunday
+  // (or after Saturday 11:59:59 PM) the answer is the FOLLOWING Sunday.
   function nextPickup(now) {
     now = now || new Date();
-    for (var i = 0; i < 3; i++) {
+    for (var i = 0; i < 8; i++) {
       var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + ((7 - now.getDay()) % 7) + 7 * i);
       var deadline = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1, 23, 59, 59);
-      if (deadline > now) return { pickup: d, deadline: deadline };
+      var closed = CLOSED_SUNDAYS[d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate()];
+      if (deadline > now && !closed) return { pickup: d, deadline: deadline };
     }
     return null;
   }

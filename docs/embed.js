@@ -42,7 +42,7 @@
     if (foot) mount.appendChild(foot);
 
     const script = document.createElement("script");
-    script.src = BASE + "app.js?v=20261207-brighton-pickup";
+    script.src = BASE + "app.js?v=20261223-closed-sundays";
     document.body.appendChild(script);
   } catch (e) {
     mount.innerHTML = `<p style="text-align:center;padding:24px;">
